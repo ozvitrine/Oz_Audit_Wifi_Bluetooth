@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notice — Oz Audit Wifi Bluetooth</title>
+<meta name="description" content="Notice d'utilisation de Oz Audit Wifi Bluetooth.">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html"><img src="icone.png" alt="">Oz Audit Wifi Bluetooth</a>
+<nav><a href="index.html">Accueil</a><a href="notice.html" class="active">Notice</a><a href="evolutions.html">Évolutions</a><a href="confidentialite.html">Confidentialité</a><a href="conditions-utilisation.html">Conditions d'utilisation</a></nav>
+</div></header>
+<main>
+
+<h1>Notice d'utilisation</h1>
+<p class="muted">Version 1.0.0 — Android</p>
+
+<h2>Avant de commencer</h2>
+<ol class="steps">
+<li><strong>Activez le Bluetooth</strong> du téléphone.</li>
+<li><strong>Activez la localisation (GPS).</strong> Android l'exige pour lire les résultats d'un scan Wi-Fi ou Bluetooth, même si l'application n'utilise pas votre position.</li>
+<li>Au premier scan, <strong>acceptez les autorisations</strong> demandées : localisation, appareils à proximité, Bluetooth.</li>
+</ol>
+
+<h2>Lancer et arrêter un scan</h2>
+<p>Appuyez sur <strong>▶</strong> en haut à droite pour lancer le scan et sur <strong>⏹</strong> pour l'arrêter. Le bandeau sous la barre du haut affiche la <strong>date du scan</strong> et l'heure de la dernière mise à jour.</p>
+<p>Les autres boutons de la barre :</p>
+<table>
+<tr><th>Bouton</th><th>Action</th></tr>
+<tr><td>💾 Enregistrer</td><td>Sauvegarde le scan en cours sur le téléphone, avec sa date.</td></tr>
+<tr><td>🗑️ Effacer</td><td>Vide la liste des résultats, après confirmation. Si le scan tourne, il continue avec une nouvelle date.</td></tr>
+<tr><td>🔊 Son</td><td>Coupe ou rétablit les bips du suivi sonore.</td></tr>
+</table>
+
+<h2>Les quatre écrans</h2>
+<h3>🎯 Radar</h3>
+<p>Le point blanc au centre, c'est vous. Chaque point coloré est un appareil, placé selon sa <strong>distance estimée</strong> (anneaux à 1, 5, 15 et 30 m). L'angle est arbitraire, car un téléphone ne peut pas mesurer la direction d'un signal. Sous le radar s'affiche la liste des appareils les plus proches.</p>
+<h3>📋 Appareils</h3>
+<p>La liste complète, classée du signal le plus fort au plus faible. Les filtres <em>Tous, Wi-Fi, Bluetooth, Alertes</em> permettent de trier. Un appareil grisé n'est plus capté depuis quelques secondes.</p>
+<h3>🔍 Inspecteur</h3>
+<p>Touchez un appareil pour voir sa fiche : type estimé, niveau d'alerte, score de confiance, adresse MAC, constructeur, protocole, signal, distance, durée de présence et courbe du signal.</p>
+<p><strong>Suivre au son (mode Geiger) :</strong> appuyez sur ce bouton puis déplacez-vous avec le téléphone. Les bips accélèrent et deviennent plus aigus quand vous vous rapprochez de l'appareil.</p>
+<h3>📁 Enregistrements</h3>
+<p>Ce dernier écran affiche le résumé du scan en cours et la liste des scans enregistrés.</p>
+<ul>
+<li><strong>Touchez un scan</strong> pour le relire : liste des appareils, filtres et fiche détaillée.</li>
+<li><strong>✉️</strong> envoie le scan par e-mail ou par une autre application de votre choix.</li>
+<li><strong>🗑️</strong> supprime un enregistrement.</li>
+</ul>
+
+<h2>Envoyer un scan par e-mail</h2>
+<p>Appuyez sur ✉️, puis choisissez votre messagerie (Gmail, Outlook…). L'e-mail est prérempli :</p>
+<ul>
+<li><strong>Objet :</strong> date du scan.</li>
+<li><strong>Message :</strong> nombre d'appareils et liste des alertes.</li>
+<li><strong>Pièces jointes :</strong> un fichier <strong>CSV</strong>, qui s'ouvre dans Excel, et un fichier <strong>JSON</strong> complet.</li>
+</ul>
+<p>Il ne reste qu'à saisir le destinataire.</p>
+
+<h2>Comprendre les niveaux d'alerte</h2>
+<table>
+<tr><th>Niveau</th><th>Exemples</th></tr>
+<tr><td><span class="lvl h">HAUTE</span></td><td>Nom de réseau correspondant à une caméra connue ; tracker présent près de vous depuis plus de 10 minutes.</td></tr>
+<tr><td><span class="lvl m">MOYENNE</span></td><td>Tracker (Localiser d'Apple, SmartTag, Tile), balise iBeacon ou Eddystone, réseau ouvert, WEP ou masqué.</td></tr>
+<tr><td><span class="lvl f">FAIBLE</span></td><td>Box, point d'accès, téléphone, écouteurs, montre…</td></tr>
+</table>
+<div class="note">Le type et le niveau sont des <strong>estimations</strong>, calculées à partir de ce que l'appareil diffuse (nom, identifiant constructeur, services). Une caméra peut porter un nom anodin, et un nom évocateur peut être trompeur.</div>
+
+<h2>Bon à savoir</h2>
+<ul>
+<li><strong>Le Wi-Fi s'actualise environ toutes les 30 secondes :</strong> Android limite le nombre de scans Wi-Fi par application. Le Bluetooth, lui, s'actualise en continu.</li>
+<li><strong>La distance est approximative :</strong> murs, corps et orientation du téléphone influencent fortement le signal.</li>
+<li><strong>Adresses aléatoires :</strong> de nombreux appareils changent régulièrement d'adresse MAC, notamment les téléphones et les AirTag. Un même appareil peut donc apparaître sous plusieurs lignes.</li>
+<li><strong>Où sont mes fichiers ?</strong> Dans <code>Android/data/com.ozvitrine.oz_audit_scanner/files/scans/</code>. Ils sont supprimés si vous désinstallez l'application : pensez à envoyer ceux que vous voulez garder.</li>
+</ul>
+
+<h2>Vous pensez être suivi ?</h2>
+<div class="note alert">Si un tracker inconnu vous accompagne de façon persistante, ne vous mettez pas en danger. Conservez un enregistrement du scan et contactez la police ou la gendarmerie (<strong>17</strong>, ou <strong>112</strong> en urgence).</div>
+
+<h2>Une question ?</h2>
+<p>Écrivez à <a href="mailto:VOTRE_ADRESSE_EMAIL">VOTRE_ADRESSE_EMAIL</a>.</p>
+
+<h2>Les autres applications Oz-Vitrine</h2>
+<div class="apps">
+<a class="current" href="index.html">📡 Oz Audit Wifi Bluetooth<span>Audit des réseaux Wi-Fi et appareils Bluetooth</span></a>
+<a href="https://ozvitrine.github.io/oz_podcast/">🎧 Oz Podcast<span>Écoute et gestion de podcasts</span></a>
+<a href="https://ozvitrine.github.io/oz_carte2visite/">💳 Oz Carte2Visite<span>Cartes de visite, d'abonnement et de fidélité</span></a>
+<a href="https://ozvitrine.github.io/oz_podcast/">🔏 Oz Filigrane<span>Filigrane sécurisé de documents</span></a>
+<a href="https://ozvitrine.github.io/oz_podcast/">🚨 Oz Alerte<span>Bouton d'alerte et sécurité des personnes</span></a>
+</div>
+</main>
+<footer><div class="in">
+<p class="links"><a href="index.html">Accueil</a><a href="notice.html">Notice</a><a href="evolutions.html">Évolutions</a><a href="confidentialite.html">Confidentialité</a><a href="conditions-utilisation.html">Conditions d'utilisation</a><a href="http://ozbow75.free.fr/Oz-Vitrine/">Site Oz-Vitrine</a></p>
+<p>© 2026 Oz-Vitrine — Christophe VIDAL · Contact : <a href="mailto:VOTRE_ADRESSE_EMAIL">VOTRE_ADRESSE_EMAIL</a></p>
+</div></footer>
+</body>
+</html>
